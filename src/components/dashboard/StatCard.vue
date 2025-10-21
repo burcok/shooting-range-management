@@ -1,42 +1,149 @@
 <template>
   <div class="bg-white shadow rounded-lg p-4 sm:p-6 h-full">
-    <div class="flex items-center">
-      <div class="shrink-0">
-        <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900">
-          {{ formatValue(stat.value) }}
-        </span>
-        <h3 class="text-base font-normal text-gray-500">{{ stat.label }}</h3>
+    <div class="w-full bg-white rounded-lg shadow-sm dark:bg-gray-800">
+      <div class="flex justify-between p-4 md:p-6 pb-0 md:pb-0">
+        <div>
+          <h5
+            class="leading-none text-3xl font-bold text-gray-900 dark:text-white pb-2"
+          >
+            $12,423
+          </h5>
+          <p class="text-base font-normal text-gray-500 dark:text-gray-400">
+            Sales this week
+          </p>
+        </div>
+        <div
+          class="flex items-center px-2.5 py-0.5 text-base font-semibold text-green-500 dark:text-green-500 text-center"
+        >
+          23%
+          <svg
+            class="w-3 h-3 ms-1"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 10 14"
+          >
+            <path
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5 13V1m0 0L1 5m4-4 4 4"
+            />
+          </svg>
+        </div>
       </div>
       <div
-        class="ml-5 w-0 flex items-center justify-end flex-1 text-base font-bold"
-        :class="stat.growth >= 0 ? 'text-green-500' : 'text-red-500'"
+        :id="`chart-${props.stat.label.toLowerCase().replaceAll(' ', '-')}`"
+        ref="chartEl"
+        class="px-2.5"
+      ></div>
+      <div
+        class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between mt-5 p-4 md:p-6 pt-0 md:pt-0"
       >
-        {{ stat.growth >= 0 ? "+" : "" }}{{ stat.growth }}%
-        <svg
-          class="w-5 h-5"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            v-if="stat.growth >= 0"
-            fill-rule="evenodd"
-            d="M5.293 7.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L6.707 7.707a1 1 0 01-1.414 0z"
-            clip-rule="evenodd"
-          ></path>
-          <path
-            v-else
-            fill-rule="evenodd"
-            d="M14.707 12.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l2.293-2.293a1 1 0 011.414 0z"
-            clip-rule="evenodd"
-          ></path>
-        </svg>
+        <div class="flex justify-between items-center pt-5">
+          <!-- Button -->
+          <button
+            id="dropdownDefaultButton"
+            :data-dropdown-toggle="`dropdown-${props.stat.label.toLowerCase().replaceAll(' ', '-')}`"
+            data-dropdown-placement="bottom"
+            class="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 text-center inline-flex items-center dark:hover:text-white"
+            type="button"
+          >
+            Last 7 days
+            <svg
+              class="w-2.5 m-2.5 ms-1.5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 10 6"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m1 1 4 4 4-4"
+              />
+            </svg>
+          </button>
+          <!-- Dropdown menu -->
+          <div
+            :id="`dropdown-${props.stat.label.toLowerCase().replaceAll(' ', '-')}`"
+            class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 dark:bg-gray-700"
+          >
+            <ul
+              class="py-2 text-sm text-gray-700 dark:text-gray-200"
+              aria-labelledby="dropdownDefaultButton"
+            >
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  >Yesterday</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  >Today</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  >Last 7 days</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  >Last 30 days</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                  >Last 90 days</a
+                >
+              </li>
+            </ul>
+          </div>
+          <a
+            href="#"
+            class="uppercase text-sm font-semibold inline-flex items-center rounded-lg text-blue-600 hover:text-blue-700 dark:hover:text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700 px-3 py-2"
+          >
+            Sales Report
+            <svg
+              class="w-2.5 h-2.5 ms-1.5 rtl:rotate-180"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 6 10"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m1 9 4-4-4-4"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import ApexCharts from "apexcharts";
+import { onMounted, onBeforeUnmount, ref } from "vue";
+
 const props = defineProps({
   stat: {
     type: Object,
@@ -55,4 +162,117 @@ const formatValue = (value) => {
   }
   return value;
 };
+
+const chartEl = ref(null);
+let chartInstance = null;
+
+onMounted(() => {
+  const options = {
+    xaxis: {
+      show: true,
+      categories: [
+        "01 Feb",
+        "02 Feb",
+        "03 Feb",
+        "04 Feb",
+        "05 Feb",
+        "06 Feb",
+        "07 Feb",
+      ],
+      labels: {
+        show: true,
+        style: {
+          fontFamily: "Inter, sans-serif",
+          cssClass: "text-xs font-normal fill-gray-500 dark:fill-gray-400",
+        },
+      },
+      axisBorder: {
+        show: false,
+      },
+      axisTicks: {
+        show: false,
+      },
+    },
+    yaxis: {
+      show: true,
+      labels: {
+        show: true,
+        style: {
+          fontFamily: "Inter, sans-serif",
+          cssClass: "text-xs font-normal fill-gray-500 dark:fill-gray-400",
+        },
+        formatter: function (value) {
+          return "$" + value;
+        },
+      },
+    },
+    series: [
+      {
+        name: "Developer Edition",
+        data: [150, 141, 145, 152, 135, 125],
+        color: "#1A56DB",
+      },
+      {
+        name: "Designer Edition",
+        data: [43, 13, 65, 12, 42, 73],
+        color: "#7E3BF2",
+      },
+    ],
+    chart: {
+      sparkline: {
+        enabled: false,
+      },
+      height: "100%",
+      width: "100%",
+      type: "area",
+      fontFamily: "Inter, sans-serif",
+      dropShadow: {
+        enabled: false,
+      },
+      toolbar: {
+        show: false,
+      },
+    },
+    tooltip: {
+      enabled: true,
+      x: {
+        show: false,
+      },
+    },
+    fill: {
+      type: "gradient",
+      gradient: {
+        opacityFrom: 0.55,
+        opacityTo: 0,
+        shade: "#1C64F2",
+        gradientToColors: ["#1C64F2"],
+      },
+    },
+    dataLabels: {
+      enabled: false,
+    },
+    stroke: {
+      width: 6,
+    },
+    legend: {
+      show: false,
+    },
+    grid: {
+      show: false,
+    },
+  };
+
+  if (chartEl.value) {
+    chartInstance = new ApexCharts(chartEl.value, options);
+    chartInstance.render();
+  }
+});
+
+onBeforeUnmount(() => {
+  if (chartInstance) chartInstance.destroy();
+});
 </script>
+<style scoped>
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+</style>

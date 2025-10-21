@@ -1,3 +1,10 @@
 @import "tailwindcss";
 
-/* global overrides, component vars, theme tweaks */
+/* Preline UI */
+@import "preline/variants.css";
+
+/* Flowbite */
+@import "flowbite/src/themes/default";
+
+/* Plugins */
+@plugin "@tailwindcss/forms";

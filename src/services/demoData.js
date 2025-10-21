@@ -354,6 +354,136 @@ export const demoActivities = [
   }
 ]
 
+// Dashboard specific data generators
+export const generateChartData = () => {
+  const days = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+  const data = days.map((day) => ({
+    label: day,
+    value: Math.floor(Math.random() * 5000) + 2000,
+  }));
+  return data;
+};
+
+export const generateTransactions = () => {
+  const sampleTransactions = [
+    {
+      id: 1,
+      description: "Ödeme alındı",
+      customer: "Ahmet Yılmaz",
+      date: "2024-01-15T14:00:00Z",
+      amount: 250,
+    },
+    {
+      id: 2,
+      description: "İade ödemesi",
+      reference: "00910",
+      date: "2024-01-15T13:30:00Z",
+      amount: -180,
+    },
+    {
+      id: 3,
+      description: "Başarısız ödeme",
+      reference: "087651",
+      date: "2024-01-14T16:00:00Z",
+      amount: 125,
+    },
+    {
+      id: 4,
+      description: "Ödeme alındı",
+      customer: "Ayşe Kaya",
+      date: "2024-01-14T11:00:00Z",
+      amount: 500,
+    },
+    {
+      id: 5,
+      description: "Ödeme alındı",
+      customer: "Mehmet Demir",
+      date: "2024-01-13T15:30:00Z",
+      amount: 375,
+    },
+    {
+      id: 6,
+      description: "Ödeme alındı",
+      customer: "Zeynep Arslan",
+      date: "2024-01-13T10:15:00Z",
+      amount: 200,
+    },
+    {
+      id: 7,
+      description: "Ödeme alındı",
+      customer: "Can Özkan",
+      date: "2024-01-12T14:45:00Z",
+      amount: 150,
+    },
+  ];
+  return sampleTransactions;
+};
+
+export const generateAcquisitionChannels = () => {
+  return [
+    { name: "Web Sitesi", reservations: 45, percentage: 35 },
+    { name: "Telefon", reservations: 32, percentage: 25 },
+    { name: "Sosyal Medya", reservations: 28, percentage: 22 },
+    { name: "Referans", reservations: 15, percentage: 12 },
+    { name: "Diğer", reservations: 8, percentage: 6 },
+  ];
+};
+
+// Dashboard KPI calculations
+export const calculateKPIStats = () => {
+  const weeklyReservations = demoReservations.filter((r) => {
+    const resDate = new Date(r.date);
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    return resDate >= weekAgo;
+  }).length;
+
+  const newCustomersThisWeek = demoCustomers.filter((c) => {
+    const memberDate = new Date(c.memberSince);
+    const weekAgo = new Date();
+    weekAgo.setDate(weekAgo.getDate() - 7);
+    return memberDate >= weekAgo;
+  }).length;
+
+  return {
+    newReservations: {
+      value: weeklyReservations,
+      label: "Bu hafta yeni rezervasyonlar",
+      growth: 14.6,
+    },
+    weeklyVisitors: {
+      value: Math.floor(weeklyReservations * 1.5),
+      label: "Bu hafta ziyaretçiler",
+      growth: 32.9,
+    },
+    newCustomers: {
+      value: newCustomersThisWeek,
+      label: "Bu hafta yeni üyeler",
+      growth: -2.7,
+    },
+  };
+};
+
+// Dashboard sales data
+export const getDashboardSalesData = () => {
+  const weeklyRevenue = demoReports.weekly.totalRevenue;
+  const chartData = generateChartData();
+  
+  return {
+    totalRevenue: weeklyRevenue,
+    period: "Bu hafta",
+    growthRate: demoReports.weekly.growthRate,
+    chartData: chartData,
+  };
+};
+
+// Latest customers (top 5 by total spent)
+export const getLatestCustomers = () => {
+  return demoCustomers
+    .sort((a, b) => b.totalSpent - a.totalSpent)
+    .slice(0, 5);
+};
+
 // Mock API responses
 export const mockApiResponses = {
   login: {
@@ -365,5 +495,13 @@ export const mockApiResponses = {
   stock: demoStock,
   customers: demoCustomers,
   reports: demoReports,
-  activities: demoActivities
+  activities: demoActivities,
+  // Dashboard specific endpoints
+  dashboard: {
+    salesData: getDashboardSalesData(),
+    transactions: generateTransactions(),
+    kpiStats: calculateKPIStats(),
+    latestCustomers: getLatestCustomers(),
+    acquisitionChannels: generateAcquisitionChannels()
+  }
 }

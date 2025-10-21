@@ -14,7 +14,7 @@ A Vue 3 admin panel for managing shooting range operations including reservation
 ## Tech Stack
 
 - **Frontend**: Vue 3 + Vite
-- **Styling**: TailwindCSS + Flowbite + Preline UI
+- **Styling**: TailwindCSS + Flowbite
 - **State Management**: Pinia
 - **Routing**: Vue Router with authentication guards
 - **HTTP Client**: Axios with interceptors

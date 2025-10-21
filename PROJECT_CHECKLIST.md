@@ -12,7 +12,6 @@
 ### Dependencies
 - [x] TailwindCSS v4 installed and configured
 - [x] Flowbite UI components installed
-- [x] Preline UI components installed
 - [x] Vue Router installed and configured
 - [x] Pinia state management installed
 - [x] Axios HTTP client installed
@@ -22,7 +21,7 @@
 
 ### Styling
 - [x] TailwindCSS configured with custom brand color
-- [x] Flowbite and Preline plugins integrated
+- [x] Flowbite  plugins integrated
 - [x] Responsive design implemented
 - [x] Modern, professional styling
 - [x] Consistent color scheme

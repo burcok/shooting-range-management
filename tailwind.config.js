@@ -3,9 +3,10 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{vue,js,ts,jsx,tsx}",
-    "node_modules/flowbite/**/*.{js,jsx,ts,tsx}",
-    "node_modules/preline/dist/*.js",
+    "./node_modules/flowbite/**/*.js",
+    "./node_modules/preline/dist/*.js",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -15,6 +16,6 @@ export default {
   },
   plugins: [
     require('flowbite/plugin'),
-    require('preline/plugin')
+    require('preline/plugin'),
   ],
 }
